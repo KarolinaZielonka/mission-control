@@ -23,17 +23,27 @@ const FAILURE_CHECK_CONCLUSIONS = new Set([
   'startup_failure',
 ]);
 
+function runsToChecksState(runs: { status: string; conclusion: string | null }[]): ChecksState {
+  if (runs.length === 0) return '';
+  if (runs.some((r) => r.conclusion && FAILURE_CHECK_CONCLUSIONS.has(r.conclusion))) {
+    return 'failure';
+  }
+  if (runs.some((r) => r.status !== 'completed')) return 'pending';
+  return 'success';
+}
+
+// Fine-grained PATs can't be granted the Checks permission, so fall back to Actions runs.
 async function resolveCheckRunsState(repo: string, sha: string): Promise<ChecksState> {
   try {
     const { check_runs } = await github.getPullRequestChecks(repo, sha);
-    if (check_runs.length === 0) return '';
-    if (check_runs.some((c) => c.conclusion && FAILURE_CHECK_CONCLUSIONS.has(c.conclusion))) {
-      return 'failure';
-    }
-    if (check_runs.some((c) => c.status !== 'completed')) return 'pending';
-    return 'success';
+    return runsToChecksState(check_runs);
   } catch {
-    return '';
+    try {
+      const { workflow_runs } = await github.getWorkflowRuns(repo, sha);
+      return runsToChecksState(workflow_runs);
+    } catch {
+      return '';
+    }
   }
 }
 
