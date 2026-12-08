@@ -26,6 +26,7 @@ export interface LinearIssue {
   assignee: LinearUser | null;
   labels: { nodes: { name: string; parent?: { name: string } | null }[] };
   children: { nodes: LinearChild[] };
+  releases?: { nodes: { name: string; stage: { type: string } | null }[] };
 }
 
 export interface LinearAttachment {
