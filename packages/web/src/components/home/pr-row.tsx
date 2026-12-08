@@ -60,8 +60,8 @@ export function PRRow({ pr }: { pr: PullRequest }) {
         </div>
       </div>
       <div className="flex items-center gap-2 text-[11px] font-mono text-muted-foreground shrink-0">
-        <span className="text-green-400">+{pr.additions}</span>
-        <span className="text-red-400">-{pr.deletions}</span>
+        <span className="text-merge">+{pr.additions}</span>
+        <span className="text-fix">-{pr.deletions}</span>
       </div>
       <PrPipeline pr={pr} />
       <ExternalLink className="h-3.5 w-3.5 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />

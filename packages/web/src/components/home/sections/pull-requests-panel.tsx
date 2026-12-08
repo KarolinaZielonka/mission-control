@@ -1,12 +1,11 @@
 import { useMemo } from "react";
 import { CheckCircle2, Clock, GitPullRequest, PencilLine } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
 import { useContextStore } from "@/stores/context-store";
 import { PRGroup } from "../pr-row";
 import { PRRowSkeleton } from "../skeletons";
 import { ErrorNote } from "../error-note";
 import { PANEL_IDS } from "../work-buckets";
+import { Panel } from "../panel";
 
 export function PullRequestsPanel() {
   const pullRequests = useContextStore(({pullRequests}) => pullRequests);
@@ -32,40 +31,7 @@ export function PullRequestsPanel() {
   }, [pullRequests]);
 
   return (
-    <div
-      id={PANEL_IDS.pullRequests}
-      className={cn(
-        "rounded-xl border bg-card overflow-hidden flex flex-col min-h-0 transition-shadow",
-        pullRequests.length > 0 ? "border-green-500" : "border-green-500/40",
-      )}
-    >
-      <div className="flex items-center justify-between px-5 py-3.5 border-b border-border shrink-0">
-        <div className="flex items-center gap-2">
-          <GitPullRequest
-            className={cn(
-              "h-4 w-4",
-              pullRequests.length > 0 ? "text-green-600" : "text-muted-foreground",
-            )}
-          />
-          <h3
-            className={cn(
-              "font-display text-base font-semibold tracking-wide",
-              pullRequests.length > 0 ? "text-green-700" : "text-foreground",
-            )}
-          >
-            Pull Requests
-          </h3>
-        </div>
-        <Badge
-          className={cn(
-            "text-[11px]",
-            pullRequests.length > 0 ? "bg-green-100 text-green-700 border-green-300" : "",
-          )}
-          variant={pullRequests.length > 0 ? undefined : "secondary"}
-        >
-          {pullRequests.length}
-        </Badge>
-      </div>
+    <Panel id={PANEL_IDS.pullRequests} icon={GitPullRequest} title="Pull requests" count={pullRequests.length} tone="merge">
       <div className="overflow-y-auto flex-1">
         {loading.pullRequests && pullRequests.length === 0 ? (
           <div className="divide-y divide-border">
@@ -81,7 +47,7 @@ export function PullRequestsPanel() {
           <>
             {groups.needsChanges.length > 0 && (
               <PRGroup
-                icon={<PencilLine className="h-3 w-3 text-orange-400" />}
+                icon={<PencilLine className="h-3 w-3 text-fix" />}
                 label="Needs changes"
                 count={groups.needsChanges.length}
                 prs={groups.needsChanges}
@@ -89,7 +55,7 @@ export function PullRequestsPanel() {
             )}
             {groups.readyToMerge.length > 0 && (
               <PRGroup
-                icon={<CheckCircle2 className="h-3 w-3 text-green-400" />}
+                icon={<CheckCircle2 className="h-3 w-3 text-merge" />}
                 label="Ready to merge"
                 count={groups.readyToMerge.length}
                 prs={groups.readyToMerge}
@@ -97,7 +63,7 @@ export function PullRequestsPanel() {
             )}
             {groups.awaitingReview.length > 0 && (
               <PRGroup
-                icon={<Clock className="h-3 w-3 text-amber-400" />}
+                icon={<Clock className="h-3 w-3 text-review" />}
                 label="Awaiting review"
                 count={groups.awaitingReview.length}
                 prs={groups.awaitingReview}
@@ -105,7 +71,7 @@ export function PullRequestsPanel() {
             )}
             {groups.drafts.length > 0 && (
               <PRGroup
-                icon={<GitPullRequest className="h-3 w-3 text-zinc-400" />}
+                icon={<GitPullRequest className="h-3 w-3 text-muted-foreground" />}
                 label="Drafts"
                 count={groups.drafts.length}
                 prs={groups.drafts}
@@ -114,6 +80,6 @@ export function PullRequestsPanel() {
           </>
         )}
       </div>
-    </div>
+    </Panel>
   );
 }

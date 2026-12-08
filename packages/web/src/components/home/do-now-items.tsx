@@ -1,10 +1,10 @@
 import { useMemo } from "react";
-import { AlertTriangle, Eye, FlaskConical, GitMerge, PencilLine, XCircle } from "lucide-react";
 import type { ActionTone } from "@/lib/styles";
 import { useNow } from "@/lib/use-now";
 import { useDoneToday } from "@/stores/done-store";
 import { timeAgo } from "./formatters";
 import { fixReason, useWorkBuckets } from "./work-buckets";
+import { WORK_ICONS } from "./work-icons";
 
 export interface QueueItem {
   id: string;
@@ -16,10 +16,10 @@ export interface QueueItem {
   url: string;
 }
 
-const FIX_COPY = {
-  ci: { icon: <XCircle className="h-4 w-4" />, label: "CI failing on" },
-  conflict: { icon: <AlertTriangle className="h-4 w-4" />, label: "Merge conflict on" },
-  changes: { icon: <PencilLine className="h-4 w-4" />, label: "Changes requested on" },
+const FIX_LABEL = {
+  ci: "CI failing on",
+  conflict: "Merge conflict on",
+  changes: "Changes requested on",
 };
 
 export function useDoNowItems(): { items: QueueItem[]; doneCount: number } {
@@ -29,12 +29,11 @@ export function useDoNowItems(): { items: QueueItem[]; doneCount: number } {
 
   const items = useMemo<QueueItem[]>(() => {
     const fix = buckets.fix.map((pr) => {
-      const copy = FIX_COPY[fixReason(pr) ?? "changes"];
       return {
         id: `fix-${pr.url}`,
-        tone: "red" as const,
-        icon: copy.icon,
-        primary: `${copy.label} #${pr.number}`,
+        tone: "fix" as const,
+        icon: <WORK_ICONS.fix className="h-4 w-4" />,
+        primary: `${FIX_LABEL[fixReason(pr) ?? "changes"]} #${pr.number}`,
         secondary: `${pr.repo} · ${pr.title}`,
         actionLabel: "Fix",
         url: pr.url,
@@ -42,8 +41,8 @@ export function useDoNowItems(): { items: QueueItem[]; doneCount: number } {
     });
     const review = buckets.review.map((pr) => ({
       id: `review-${pr.url}`,
-      tone: "amber" as const,
-      icon: <Eye className="h-4 w-4" />,
+      tone: "review" as const,
+      icon: <WORK_ICONS.review className="h-4 w-4" />,
       primary: `Review ${pr.author}'s PR`,
       secondary: `${pr.repo}#${pr.number} · ${pr.title} · waiting ${timeAgo(pr.created_at, now)}`,
       actionLabel: "Review",
@@ -51,8 +50,8 @@ export function useDoNowItems(): { items: QueueItem[]; doneCount: number } {
     }));
     const merge = buckets.merge.map((pr) => ({
       id: `merge-${pr.url}`,
-      tone: "green" as const,
-      icon: <GitMerge className="h-4 w-4" />,
+      tone: "merge" as const,
+      icon: <WORK_ICONS.merge className="h-4 w-4" />,
       primary: `#${pr.number} approved, ready to merge`,
       secondary: `${pr.repo} · ${pr.title}`,
       actionLabel: "Merge",
@@ -60,8 +59,8 @@ export function useDoNowItems(): { items: QueueItem[]; doneCount: number } {
     }));
     const test = buckets.test.map((issue) => ({
       id: `test-${issue.key}`,
-      tone: "cyan" as const,
-      icon: <FlaskConical className="h-4 w-4" />,
+      tone: "test" as const,
+      icon: <WORK_ICONS.test className="h-4 w-4" />,
       primary: `Pick up ${issue.key} for testing`,
       secondary: [issue.issue_type, issue.summary].filter(Boolean).join(" · "),
       actionLabel: "Open",

@@ -30,7 +30,7 @@ export function staleness(dateStr: string, now: number): Staleness {
     return {
       tier: "stale",
       label,
-      pill: "bg-red-500/15 text-red-300 border-red-500/30",
+      pill: "text-fix",
       title: "Open for over 3 days",
     };
   }
@@ -38,14 +38,14 @@ export function staleness(dateStr: string, now: number): Staleness {
     return {
       tier: "warm",
       label,
-      pill: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+      pill: "text-review",
       title: "Open for over a day",
     };
   }
   return {
     tier: "fresh",
     label,
-    pill: "bg-zinc-500/15 text-zinc-400 border-zinc-500/30",
+    pill: "text-muted-foreground",
     title: "Open less than a day",
   };
 }

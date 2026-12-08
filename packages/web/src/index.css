@@ -1,9 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --radius: 0.625rem;
+  --radius: 0.375rem;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --color-fix: var(--fix);
+  --color-review: var(--review);
+  --color-merge: var(--merge);
+  --color-test: var(--test);
+  --color-brand: var(--brand);
 
   --color-background: var(--bg);
   --color-foreground: var(--fg);
@@ -33,25 +40,25 @@
   --color-sidebar-border: var(--sidebar-border);
 }
 
-/* Dark theme (default) — Linear-ish: indigo primary on cool neutrals */
+/* Dark theme (default) */
 :root {
-  --bg: oklch(0.20 0.01 260);
-  --fg: oklch(0.97 0.005 260);
-  --card: oklch(0.25 0.01 260);
-  --card-fg: oklch(0.97 0.005 260);
-  --primary: oklch(0.62 0.20 264);
+  --bg: oklch(0.205 0.008 250);
+  --fg: oklch(0.95 0.005 250);
+  --card: oklch(0.25 0.009 250);
+  --card-fg: oklch(0.95 0.005 250);
+  --primary: oklch(0.72 0.14 250);
   --primary-fg: oklch(0.98 0.005 264);
-  --secondary: oklch(0.32 0.01 260);
+  --secondary: oklch(0.31 0.009 250);
   --secondary-fg: oklch(0.92 0.005 260);
-  --muted: oklch(0.32 0.01 260);
-  --muted-fg: oklch(0.70 0.015 260);
-  --accent: oklch(0.32 0.01 260);
+  --muted: oklch(0.31 0.009 250);
+  --muted-fg: oklch(0.73 0.012 250);
+  --accent: oklch(0.33 0.009 250);
   --accent-fg: oklch(0.92 0.005 260);
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-fg: oklch(0.98 0.005 260);
-  --border-color: oklch(0.32 0.01 260);
-  --input-color: oklch(0.32 0.01 260);
-  --ring-color: oklch(0.62 0.20 264);
+  --border-color: oklch(0.34 0.009 250);
+  --input-color: oklch(0.34 0.009 250);
+  --ring-color: oklch(0.72 0.14 250);
   --sidebar-bg: oklch(0.18 0.01 260);
   --sidebar-fg: oklch(0.70 0.015 260);
   --sidebar-primary: oklch(0.62 0.20 264);
@@ -59,16 +66,21 @@
   --sidebar-accent: oklch(0.28 0.01 260);
   --sidebar-accent-fg: oklch(0.92 0.005 260);
   --sidebar-border: oklch(0.32 0.01 260);
+  --fix: oklch(0.70 0.17 28);
+  --review: oklch(0.80 0.14 80);
+  --merge: oklch(0.78 0.15 155);
+  --test: oklch(0.78 0.11 195);
+  --brand: oklch(0.72 0.14 250);
   color-scheme: dark;
 }
 
-/* Light theme — Linear-ish */
+/* Light theme */
 :root[data-theme="light"] {
-  --bg: oklch(0.985 0.003 260);
+  --bg: oklch(0.975 0.003 250);
   --fg: oklch(0.18 0.01 260);
   --card: oklch(1 0 0);
   --card-fg: oklch(0.18 0.01 260);
-  --primary: oklch(0.55 0.20 264);
+  --primary: oklch(0.50 0.17 255);
   --primary-fg: oklch(0.985 0.003 264);
   --secondary: oklch(0.94 0.005 260);
   --secondary-fg: oklch(0.28 0.01 260);
@@ -80,7 +92,7 @@
   --destructive-fg: oklch(0.985 0.003 260);
   --border-color: oklch(0.88 0.005 260);
   --input-color: oklch(0.88 0.005 260);
-  --ring-color: oklch(0.55 0.20 264);
+  --ring-color: oklch(0.50 0.17 255);
   --sidebar-bg: oklch(0.97 0.005 260);
   --sidebar-fg: oklch(0.46 0.015 260);
   --sidebar-primary: oklch(0.55 0.20 264);
@@ -88,53 +100,13 @@
   --sidebar-accent: oklch(0.94 0.005 260);
   --sidebar-accent-fg: oklch(0.28 0.01 260);
   --sidebar-border: oklch(0.88 0.005 260);
+  --fix: oklch(0.55 0.20 28);
+  --review: oklch(0.58 0.13 70);
+  --merge: oklch(0.52 0.14 155);
+  --test: oklch(0.52 0.10 200);
+  --brand: oklch(0.50 0.17 255);
   color-scheme: light;
 }
-
-/* Soften intense colors for dark mode */
-:root:not([data-theme="light"]) .text-green-400 { color: #86efac; }
-:root:not([data-theme="light"]) .text-green-600 { color: #4ade80; }
-:root:not([data-theme="light"]) .text-green-700 { color: #4ade80; }
-:root:not([data-theme="light"]) .text-yellow-400 { color: #fde68a; }
-:root:not([data-theme="light"]) .text-amber-400 { color: #fde68a; }
-:root:not([data-theme="light"]) .text-amber-500 { color: #fcd34d; }
-:root:not([data-theme="light"]) .text-amber-600 { color: #fbbf24; }
-:root:not([data-theme="light"]) .text-amber-700 { color: #fbbf24; }
-:root:not([data-theme="light"]) .text-orange-400 { color: #fdba74; }
-
-/* Fix light amber backgrounds (bg-amber-100) in dark mode */
-:root:not([data-theme="light"]) .bg-amber-100 { background-color: rgb(120 53 15 / 0.35); }
-:root:not([data-theme="light"]) .hover\:bg-amber-200:hover { background-color: rgb(120 53 15 / 0.55); }
-:root:not([data-theme="light"]) .border-amber-300 { border-color: rgb(252 211 77 / 0.3); }
-
-/* Fix light green backgrounds (bg-green-100) in dark mode */
-:root:not([data-theme="light"]) .bg-green-100 { background-color: rgb(20 83 45 / 0.35); }
-:root:not([data-theme="light"]) .border-green-300 { border-color: rgb(134 239 172 / 0.3); }
-
-/* Darken status colors for light mode readability */
-:root[data-theme="light"] .text-green-400 { color: #16a34a; }
-:root[data-theme="light"] .text-green-500 { color: #16a34a; }
-:root[data-theme="light"] .text-yellow-400 { color: #ca8a04; }
-:root[data-theme="light"] .text-red-400 { color: #dc2626; }
-:root[data-theme="light"] .text-purple-400 { color: #9333ea; }
-:root[data-theme="light"] .text-blue-400 { color: #2563eb; }
-:root[data-theme="light"] .text-orange-400 { color: #ea580c; }
-:root[data-theme="light"] .text-zinc-400 { color: #71717a; }
-
-/* 300-range text shades are tuned for dark mode — bump for light */
-:root[data-theme="light"] .text-blue-300 { color: #1d4ed8; }
-:root[data-theme="light"] .text-amber-300 { color: #b45309; }
-:root[data-theme="light"] .text-red-300 { color: #b91c1c; }
-
-/* Tinted /15 backgrounds + /30 borders are barely visible on white */
-:root[data-theme="light"] .bg-amber-500\/15 { background-color: rgb(252 211 77 / 0.45); }
-:root[data-theme="light"] .border-amber-500\/30 { border-color: rgb(217 119 6 / 0.55); }
-:root[data-theme="light"] .bg-red-500\/15 { background-color: rgb(239 68 68 / 0.30); }
-:root[data-theme="light"] .border-red-500\/30 { border-color: rgb(220 38 38 / 0.55); }
-
-:root[data-theme="light"] .bg-green-500 { background-color: #16a34a; }
-:root[data-theme="light"] .bg-yellow-500 { background-color: #ca8a04; }
-:root[data-theme="light"] .bg-zinc-500 { background-color: #71717a; }
 
 body {
   margin: 0;

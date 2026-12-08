@@ -10,20 +10,20 @@ interface Step {
 }
 
 const DOT: Record<StepTone, string> = {
-  done: "bg-green-500",
-  waiting: "bg-amber-400",
-  running: "bg-amber-400 animate-pulse",
-  blocked: "bg-red-500",
-  changes: "bg-orange-400",
-  idle: "bg-zinc-600",
+  done: "bg-merge",
+  waiting: "bg-review",
+  running: "bg-review animate-pulse",
+  blocked: "bg-fix",
+  changes: "bg-fix",
+  idle: "bg-muted-foreground/40",
 };
 
 const TEXT: Record<StepTone, string> = {
-  done: "text-green-400",
+  done: "text-merge",
   waiting: "text-muted-foreground",
   running: "text-muted-foreground",
-  blocked: "text-red-400",
-  changes: "text-orange-400",
+  blocked: "text-fix",
+  changes: "text-fix",
   idle: "text-muted-foreground/70",
 };
 
@@ -70,7 +70,7 @@ export function PrPipeline({ pr }: { pr: PullRequest }) {
               aria-hidden
               className={cn(
                 "h-px w-3 mx-1.5",
-                steps[i - 1].tone === "done" && step.tone === "done" ? "bg-green-500" : "bg-border",
+                steps[i - 1].tone === "done" && step.tone === "done" ? "bg-merge" : "bg-border",
               )}
             />
           )}

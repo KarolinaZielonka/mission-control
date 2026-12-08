@@ -1,13 +1,14 @@
 import { useMemo, useState } from "react";
-import { ExternalLink, FlaskConical } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import type { LinearIssue } from "@/lib/api";
-import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useContextStore } from "@/stores/context-store";
 import { AgePill, IssueTypeBadge } from "../badges";
 import { IssueRowSkeleton } from "../skeletons";
 import { ErrorNote } from "../error-note";
 import { PANEL_IDS } from "../work-buckets";
+import { Panel } from "../panel";
+import { WORK_ICONS } from "../work-icons";
 
 const ALL = "__all__";
 const OTHER = "__other__";
@@ -37,32 +38,7 @@ export function TestingPanel() {
   const total = issues.length;
 
   return (
-    <div
-      id={PANEL_IDS.testing}
-      className={cn(
-        "rounded-xl border bg-card overflow-hidden flex flex-col min-h-0 transition-shadow lg:col-span-2 xl:col-span-1",
-        total > 0 ? "border-cyan-500" : "border-cyan-500/40",
-      )}
-    >
-      <div className="flex items-center justify-between px-5 py-3.5 border-b border-border shrink-0">
-        <div className="flex items-center gap-2">
-          <FlaskConical className={cn("h-4 w-4", total > 0 ? "text-cyan-600" : "text-muted-foreground")} />
-          <h3
-            className={cn(
-              "font-display text-base font-semibold tracking-wide",
-              total > 0 ? "text-cyan-700" : "text-foreground",
-            )}
-          >
-            Ready to test
-          </h3>
-        </div>
-        <Badge
-          className={cn("text-[11px]", total > 0 ? "bg-cyan-100 text-cyan-700 border-cyan-300" : "")}
-          variant={total > 0 ? undefined : "secondary"}
-        >
-          {total}
-        </Badge>
-      </div>
+    <Panel id={PANEL_IDS.testing} icon={WORK_ICONS.test} title="Ready to test" count={total} tone="test" className="lg:col-span-2 xl:col-span-1">
       {modules.length > 1 && (
         <div className="flex flex-wrap gap-1.5 px-5 py-2 border-b border-border shrink-0">
           <FilterChip label="All" count={total} active={activeFilter === ALL} onClick={() => setFilter(ALL)} />
@@ -94,7 +70,7 @@ export function TestingPanel() {
           ))
         )}
       </div>
-    </div>
+    </Panel>
   );
 }
 
@@ -116,7 +92,7 @@ function FilterChip({
       className={cn(
         "inline-flex items-center gap-1 h-6 px-2.5 rounded-full border text-[11px] transition-colors",
         active
-          ? "text-cyan-400 border-cyan-500/50 bg-cyan-500/10"
+          ? "text-test border-test/50 bg-test/10"
           : "text-muted-foreground border-border hover:text-foreground hover:bg-accent/40",
       )}
     >

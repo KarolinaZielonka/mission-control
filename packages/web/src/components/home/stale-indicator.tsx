@@ -37,7 +37,7 @@ export function StaleIndicator({ lastRefresh, refreshing, onRefresh }: Props) {
       aria-label={`Refresh (updated ${fullLabel})`}
       className={cn(
         "inline-flex h-7 items-center gap-1.5 pl-2 pr-2.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors disabled:opacity-50 text-[12px] font-medium tabular-nums",
-        isStale && "text-orange-400",
+        isStale && "text-fix",
       )}
     >
       <RefreshCw className={cn("h-3.5 w-3.5", refreshing && "animate-spin")} />
@@ -46,13 +46,13 @@ export function StaleIndicator({ lastRefresh, refreshing, onRefresh }: Props) {
           <span
             className={cn(
               "absolute inline-flex h-full w-full rounded-full opacity-60",
-              isStale ? "bg-orange-400 animate-ping" : "bg-green-400",
+              isStale ? "bg-fix animate-ping" : "bg-merge",
             )}
           />
           <span
             className={cn(
               "relative inline-flex h-1.5 w-1.5 rounded-full",
-              isStale ? "bg-orange-400" : "bg-green-400",
+              isStale ? "bg-fix" : "bg-merge",
             )}
           />
         </span>

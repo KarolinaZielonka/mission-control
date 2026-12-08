@@ -14,9 +14,9 @@ export function NowWorkingOn() {
   );
 
   return (
-    <div className="rounded-xl border border-border bg-card flex items-center gap-3 px-3 py-1.5 shrink-0 min-h-[40px]">
+    <div className="rounded-lg border border-border bg-card flex items-center gap-3 px-3 py-1.5 shrink-0 min-h-[40px]">
       <div className="flex items-center gap-1.5 shrink-0 pr-2 border-r border-border/60">
-        <TrendingUp className="h-3.5 w-3.5 text-blue-400" />
+        <TrendingUp className="h-3.5 w-3.5 text-brand" />
         <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground font-medium whitespace-nowrap">
           Now working on
         </span>
@@ -25,7 +25,7 @@ export function NowWorkingOn() {
         {loading.myLinearIssues && myLinearIssues.length === 0 ? (
           <Bone className="h-5 w-48" />
         ) : error ? (
-          <span className="text-[11px] text-red-300 italic">Couldn't load Linear issues</span>
+          <span className="text-[11px] text-fix italic">Couldn't load Linear issues</span>
         ) : inProgressTickets.length === 0 ? (
           <span className="text-[11px] text-muted-foreground italic">Nothing in progress</span>
         ) : (
@@ -35,10 +35,10 @@ export function NowWorkingOn() {
               href={issue.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 px-2.5 py-1 rounded-md border border-blue-500/30 bg-blue-500/5 hover:bg-blue-500/10 hover:border-blue-500/50 transition-colors shrink-0 max-w-[360px]"
+              className="group inline-flex items-center gap-2 px-2.5 py-1 rounded-md border border-brand/30 bg-brand/5 hover:bg-brand/10 hover:border-brand/50 transition-colors shrink-0 max-w-[360px]"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-blue-400 shrink-0 animate-pulse" />
-              <span className="text-[11px] font-mono leading-none text-blue-300 shrink-0">
+              <span className="h-1.5 w-1.5 rounded-full bg-brand shrink-0 animate-pulse" />
+              <span className="text-[11px] font-mono leading-none text-brand shrink-0">
                 {issue.key}
               </span>
               <span className="text-[12px] leading-none text-foreground/90 truncate">

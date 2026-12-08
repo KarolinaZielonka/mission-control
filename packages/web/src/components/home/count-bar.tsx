@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { PANEL_IDS, useWorkBuckets } from "./work-buckets";
+import { WORK_ICONS } from "./work-icons";
 
 const FLASH = ["ring-2", "ring-offset-2", "ring-offset-background", "ring-primary"];
 
@@ -12,30 +13,35 @@ function jumpTo(id: string) {
 }
 
 const CHIPS = [
-  { key: "fix", label: "to fix", panel: PANEL_IDS.pullRequests, tone: "text-red-400 border-red-500/40 bg-red-500/10 hover:bg-red-500/20" },
-  { key: "review", label: "to review", panel: PANEL_IDS.reviews, tone: "text-amber-400 border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20" },
-  { key: "merge", label: "to merge", panel: PANEL_IDS.pullRequests, tone: "text-green-400 border-green-500/40 bg-green-500/10 hover:bg-green-500/20" },
-  { key: "test", label: "to test", panel: PANEL_IDS.testing, tone: "text-cyan-400 border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20" },
+  { key: "fix", label: "fix", panel: PANEL_IDS.pullRequests, tone: "text-fix" },
+  { key: "review", label: "review", panel: PANEL_IDS.reviews, tone: "text-review" },
+  { key: "merge", label: "merge", panel: PANEL_IDS.pullRequests, tone: "text-merge" },
+  { key: "test", label: "test", panel: PANEL_IDS.testing, tone: "text-test" },
 ] as const;
 
 export function CountBar() {
   const buckets = useWorkBuckets();
   return (
-    <div className="flex items-center gap-1.5">
+    <div className="flex items-center rounded-md border border-border divide-x divide-border overflow-hidden">
       {CHIPS.map(({ key, label, panel, tone }) => {
         const count = buckets[key].length;
+        const Icon = WORK_ICONS[key];
         return (
           <button
             key={key}
             type="button"
             onClick={() => jumpTo(panel)}
             disabled={count === 0}
+            title={`${count} to ${label}`}
             className={cn(
-              "inline-flex h-7 items-center gap-1.5 px-2.5 rounded-full border text-[12px] transition-colors tabular-nums",
-              count > 0 ? tone : "text-muted-foreground border-border opacity-50 cursor-default",
+              "inline-flex h-7 items-center gap-1.5 px-2.5 text-[11px] uppercase tracking-wider text-muted-foreground transition-colors",
+              count > 0 ? "hover:bg-accent/60" : "opacity-45 cursor-default",
             )}
           >
-            <span className="font-semibold">{count}</span>
+            <Icon className={cn("h-3.5 w-3.5", count > 0 && tone)} />
+            <span className={cn("font-mono text-[12px] font-semibold tabular-nums", count > 0 && tone)}>
+              {String(count).padStart(2, "0")}
+            </span>
             {label}
           </button>
         );

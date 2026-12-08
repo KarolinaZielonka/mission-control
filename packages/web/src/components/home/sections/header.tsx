@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Crosshair, Moon, Sparkles, Sun } from "lucide-react";
+import { Compass, Crosshair, Moon, Sun } from "lucide-react";
 import { getTheme, toggleTheme } from "@/lib/theme";
 import { useContextStore } from "@/stores/context-store";
 import { StaleIndicator } from "../stale-indicator";
@@ -29,7 +29,8 @@ export function Header({ lastRefresh, refreshing, onRefresh, onSuggestNext, onFo
         >
           {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
         </button>
-        <h2 className="font-display text-2xl font-bold tracking-[0.18em] uppercase text-foreground">
+        <h2 className="flex items-center gap-2.5 font-display text-lg font-bold tracking-[0.22em] uppercase text-foreground">
+          <span aria-hidden className="h-2.5 w-2.5 rounded-[2px] bg-brand" />
           Mission Control
         </h2>
       </div>
@@ -52,9 +53,9 @@ export function Header({ lastRefresh, refreshing, onRefresh, onSuggestNext, onFo
           disabled={cyclePickupCandidates.length === 0}
           title="Suggest next ticket to pick up"
           aria-label="Suggest next ticket"
-          className="inline-flex h-7 w-7 items-center justify-center rounded-md text-indigo-400 hover:text-indigo-300 hover:bg-indigo-500/10 transition-colors disabled:opacity-40 disabled:cursor-default"
+          className="inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors disabled:opacity-40 disabled:cursor-default"
         >
-          <Sparkles className="h-4 w-4" />
+          <Compass className="h-4 w-4" />
         </button>
         <StaleIndicator lastRefresh={lastRefresh} refreshing={refreshing} onRefresh={onRefresh} />
       </div>

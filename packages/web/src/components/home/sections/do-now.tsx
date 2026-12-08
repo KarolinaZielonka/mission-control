@@ -1,16 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import {
-  AlertTriangle,
-  ArrowRight,
-  BadgeCheck,
-  CheckCircle2,
-  ChevronDown,
-  Eye,
-  PencilLine,
-  X,
-  XCircle,
-  Zap,
-} from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, ChevronDown, X } from "lucide-react";
 import { WATCHED_REPOS } from "@dashboard/shared";
 import { cn } from "@/lib/utils";
 import { ACTION_TONES, type ActionTone } from "@/lib/styles";
@@ -19,18 +8,19 @@ import { useContextStore } from "@/stores/context-store";
 import { useNow } from "@/lib/use-now";
 import { timeAgo } from "../formatters";
 import { useDoNowItems, type QueueItem } from "../do-now-items";
+import { WORK_ICONS } from "../work-icons";
 
 const MAX_ALERTS = 5;
 const STRIP_SIZE = 4;
 
 
 const ALERT_STYLE: Record<PrAlertKind, { tone: ActionTone; icon: React.ReactNode }> = {
-  ci_passed: { tone: "green", icon: <CheckCircle2 className="h-4 w-4" /> },
-  approved: { tone: "green", icon: <BadgeCheck className="h-4 w-4" /> },
-  ci_failed: { tone: "red", icon: <XCircle className="h-4 w-4" /> },
-  changes_requested: { tone: "red", icon: <PencilLine className="h-4 w-4" /> },
-  conflict: { tone: "red", icon: <AlertTriangle className="h-4 w-4" /> },
-  review_requested: { tone: "amber", icon: <Eye className="h-4 w-4" /> },
+  ci_passed: { tone: "merge", icon: <Check className="h-4 w-4" /> },
+  approved: { tone: "merge", icon: <WORK_ICONS.merge className="h-4 w-4" /> },
+  ci_failed: { tone: "fix", icon: <WORK_ICONS.fix className="h-4 w-4" /> },
+  changes_requested: { tone: "fix", icon: <WORK_ICONS.fix className="h-4 w-4" /> },
+  conflict: { tone: "fix", icon: <WORK_ICONS.fix className="h-4 w-4" /> },
+  review_requested: { tone: "review", icon: <WORK_ICONS.review className="h-4 w-4" /> },
 };
 
 function useAlertStream() {
@@ -77,13 +67,16 @@ export function DoNowQueue() {
   const hidden = items.length - STRIP_SIZE;
 
   return (
-    <div className="rounded-xl border border-border bg-card overflow-hidden shrink-0">
-      <div className="flex flex-wrap items-center gap-2 px-4 py-2 border-b border-border/60 bg-background/30">
-        <Zap className={cn("h-3.5 w-3.5", items.length === 0 ? "text-green-400" : "text-amber-400")} />
-        <p className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground font-medium">
-          Do now
-        </p>
-        <span className="text-[11px] text-muted-foreground tabular-nums">{items.length}</span>
+    <div className="rounded-lg border border-border bg-card overflow-hidden shrink-0 shadow-lg shadow-black/20">
+      <div className="flex flex-wrap items-center gap-2.5 px-5 min-h-11 py-2 border-b border-border">
+        <span
+          aria-hidden
+          className={cn("h-1.5 w-1.5 rounded-full", items.length === 0 ? "bg-merge" : "bg-review animate-pulse")}
+        />
+        <p className="font-display text-base font-semibold tracking-wide text-foreground">Do now</p>
+        <span className="font-mono text-[12px] text-muted-foreground tabular-nums">
+          {String(items.length).padStart(2, "0")}
+        </span>
         <div className="ml-auto flex flex-wrap items-center justify-end gap-1.5">
           {updates.map((alert) => (
             <UpdateChip
@@ -107,7 +100,7 @@ export function DoNowQueue() {
       </div>
       {items.length === 0 ? (
         <div className="flex items-center gap-3 px-4 py-3">
-          <div className="p-1.5 rounded-md bg-green-500/10 text-green-400 shrink-0">
+          <div className="p-1.5 rounded-md bg-merge/10 text-merge shrink-0">
             <CheckCircle2 className="h-4 w-4" />
           </div>
           <p className="text-sm text-foreground">
@@ -151,13 +144,14 @@ function QueueCard({
       rel="noopener noreferrer"
       onClick={onOpen}
       className={cn(
-        "group relative flex items-center gap-3 pl-4 pr-3 py-2.5 rounded-lg border border-border/60 bg-background/20 transition-colors",
+        "group relative flex items-center gap-3 pl-4 pr-3 py-2.5 rounded-md border transition-colors",
+        t.card,
         t.rowHover,
       )}
     >
       <span aria-hidden className={cn("absolute inset-y-2 left-0 w-[3px] rounded-full", t.bar)} />
-      <span className="w-3 text-[11px] font-display font-semibold text-muted-foreground tabular-nums shrink-0">
-        {rank}
+      <span className="w-4 text-[11px] font-mono text-muted-foreground tabular-nums shrink-0">
+        {String(rank).padStart(2, "0")}
       </span>
       <div className={cn("p-1.5 rounded-md shrink-0", t.iconWrap, t.iconText)}>{item.icon}</div>
       <div className="min-w-0 flex-1">
@@ -166,9 +160,9 @@ function QueueCard({
           {alert && (
             <span
               title={alert.text}
-              className="shrink-0 mt-1 inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-indigo-400"
+              className="shrink-0 mt-1 inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-brand"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-indigo-400 animate-pulse" />
+              <span className="h-1.5 w-1.5 rounded-full bg-brand animate-pulse" />
               New
             </span>
           )}
