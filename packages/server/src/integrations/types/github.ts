@@ -48,6 +48,18 @@ export interface GitHubCheckRunsResponse {
   check_runs: GitHubCheckRun[];
 }
 
+export interface GitHubWorkflowRun {
+  id: number;
+  name: string;
+  status: string;
+  conclusion: string | null;
+}
+
+export interface GitHubWorkflowRunsResponse {
+  total_count: number;
+  workflow_runs: GitHubWorkflowRun[];
+}
+
 export interface GitHubReview {
   id: number;
   user: GitHubUser;

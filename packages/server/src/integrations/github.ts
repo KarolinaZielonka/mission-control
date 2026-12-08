@@ -5,6 +5,7 @@ import type {
   GitHubReview,
   GitHubSearchIssueItem,
   GitHubUser,
+  GitHubWorkflowRunsResponse,
 } from './types/github.js';
 
 const getToken = () => process.env.GITHUB_PERSONAL_ACCESS_TOKEN || '';
@@ -71,6 +72,15 @@ export async function getPullRequestChecks(
 ): Promise<GitHubCheckRunsResponse> {
   return githubFetch<GitHubCheckRunsResponse>(
     `/repos/${repo}/commits/${ref}/check-runs`
+  );
+}
+
+export async function getWorkflowRuns(
+  repo: string,
+  sha: string
+): Promise<GitHubWorkflowRunsResponse> {
+  return githubFetch<GitHubWorkflowRunsResponse>(
+    `/repos/${repo}/actions/runs?head_sha=${sha}&per_page=100`
   );
 }
 
