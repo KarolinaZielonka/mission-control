@@ -70,8 +70,13 @@ const INVOLVEMENT_CONCURRENCY = 5;
 const PRE_WORK_STATE_TYPES = new Set(['triage', 'backlog', 'unstarted']);
 const TESTING_EXCLUDED_PROJECTS = new Set(['DD']);
 
-const moduleOf = (issue: UpstreamLinearIssue): string | null =>
-  issue.labels.nodes.find((l) => l.parent?.name.toLowerCase() === 'module')?.name ?? null;
+const CLOSED_RELEASE_STAGES = new Set(['completed', 'canceled']);
+
+function releaseOf(issue: UpstreamLinearIssue): string | null {
+  const releases = issue.releases?.nodes ?? [];
+  const open = releases.find((r) => !CLOSED_RELEASE_STAGES.has(r.stage?.type ?? ''));
+  return (open ?? releases[0])?.name ?? null;
+}
 
 function lastEnteredState(history: LinearHistoryEntry[], stateName: string): string | undefined {
   return history
@@ -115,7 +120,7 @@ async function toTestingCandidate(
   viewerId: string,
   githubLogin: string | null,
 ): Promise<LinearIssue | null> {
-  const base = { ...mapLinearIssue(issue), module: moduleOf(issue) };
+  const base = { ...mapLinearIssue(issue), release: releaseOf(issue) };
   try {
     const history = await linear.getIssueHistory(issue.id);
     if (wasInvolvedInLinear(history, viewerId)) return null;

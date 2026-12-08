@@ -11,6 +11,8 @@ import { getPRIcon } from "../pr-display";
 import { IssueRowSkeleton, PRRowSkeleton } from "../skeletons";
 import { ErrorNote } from "../error-note";
 import { PANEL_IDS } from "../work-buckets";
+import { Panel } from "../panel";
+import { WORK_ICONS } from "../work-icons";
 
 const isReviewStatus = (s: string) => /review/i.test(s);
 
@@ -36,35 +38,7 @@ export function ReviewsPanel() {
   const total = codeReviewTickets.length + reviewRequestedPRs.length;
 
   return (
-    <div
-      id={PANEL_IDS.reviews}
-      className={cn(
-        "rounded-xl border bg-card overflow-hidden flex flex-col min-h-0 transition-shadow",
-        total > 0 ? "border-amber-500" : "border-amber-500/40",
-      )}
-    >
-      <div className="flex items-center justify-between px-5 py-3.5 border-b border-border shrink-0">
-        <div className="flex items-center gap-2">
-          <Eye className={cn("h-4 w-4", total > 0 ? "text-amber-600" : "text-muted-foreground")} />
-          <h3
-            className={cn(
-              "font-display text-base font-semibold tracking-wide",
-              total > 0 ? "text-amber-700" : "text-foreground",
-            )}
-          >
-            Reviews
-          </h3>
-        </div>
-        <Badge
-          className={cn(
-            "text-[11px]",
-            total > 0 ? "bg-amber-100 text-amber-700 border-amber-300" : "",
-          )}
-          variant={total > 0 ? undefined : "secondary"}
-        >
-          {total}
-        </Badge>
-      </div>
+    <Panel id={PANEL_IDS.reviews} icon={WORK_ICONS.review} title="Reviews" count={total} tone="review">
       <div className="overflow-y-auto flex-1">
         <MineInCodeReview
           tickets={codeReviewTickets}
@@ -78,7 +52,7 @@ export function ReviewsPanel() {
           error={errors.reviewRequestedPRs}
         />
       </div>
-    </div>
+    </Panel>
   );
 }
 
@@ -148,7 +122,7 @@ function MineInCodeReview({
                       href={prUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium bg-amber-100 text-amber-700 border border-amber-300 hover:bg-amber-200 transition-colors"
+                      className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium text-review border border-border hover:bg-review/10 hover:border-review/40 transition-colors"
                       title="Open Pull Request"
                     >
                       <GitPullRequest className="h-3 w-3" />

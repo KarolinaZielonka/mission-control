@@ -56,7 +56,7 @@ export function FocusMode({ onExit }: { onExit: () => void }) {
             <p className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground font-medium">
               Next up · {position} of {items.length}
             </p>
-            <div className={cn("p-3 rounded-xl [&_svg]:h-6 [&_svg]:w-6", t.iconWrap, t.iconText)}>
+            <div className={cn("p-3 rounded-lg [&_svg]:h-6 [&_svg]:w-6", t.iconWrap, t.iconText)}>
               {current.icon}
             </div>
             <h1 className="font-display text-3xl font-semibold text-foreground leading-tight">
@@ -83,7 +83,7 @@ export function FocusMode({ onExit }: { onExit: () => void }) {
               <button
                 type="button"
                 onClick={done}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium border border-border text-muted-foreground hover:text-green-400 hover:border-green-500/40 hover:bg-green-500/10 transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium border border-border text-muted-foreground hover:text-merge hover:border-merge/40 hover:bg-merge/10 transition-colors"
               >
                 <Check className="h-4 w-4" />
                 Done
@@ -92,7 +92,7 @@ export function FocusMode({ onExit }: { onExit: () => void }) {
           </>
         ) : (
           <>
-            <div className="p-3 rounded-xl bg-green-500/10 text-green-400">
+            <div className="p-3 rounded-lg bg-merge/10 text-merge">
               <CheckCircle2 className="h-6 w-6" />
             </div>
             <h1 className="font-display text-3xl font-semibold text-foreground">
@@ -128,7 +128,7 @@ export function FocusMode({ onExit }: { onExit: () => void }) {
           <div className="w-full max-w-md mt-6 flex flex-col items-center gap-2">
             <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-indigo-400 to-cyan-400 transition-[width] duration-500"
+                className="h-full rounded-full bg-brand transition-[width] duration-500"
                 style={{ width: `${(doneCount / total) * 100}%` }}
               />
             </div>

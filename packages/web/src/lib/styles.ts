@@ -1,8 +1,8 @@
 export const prBadge: Record<string, string> = {
-  open: "bg-green-500/20 text-green-400 border-green-500/30",
-  draft: "bg-zinc-500/20 text-zinc-400 border-zinc-500/30",
-  merged: "bg-purple-500/20 text-purple-400 border-purple-500/30",
-  closed: "bg-red-500/20 text-red-400 border-red-500/30",
+  open: "bg-transparent text-muted-foreground border-border",
+  draft: "bg-transparent text-muted-foreground border-border",
+  merged: "bg-transparent text-muted-foreground border-border",
+  closed: "bg-transparent text-fix border-fix/30",
 };
 
 export const priorityRank: Record<string, number> = {
@@ -13,49 +13,47 @@ export const priorityRank: Record<string, number> = {
   lowest: 4,
 };
 
-export const issueTypeStyle: Record<string, string> = {
-  bug: "bg-red-500/20 text-red-400 border-red-500/30",
-  "prod-issue": "bg-red-500/20 text-red-400 border-red-500/30",
-  feature: "bg-purple-500/20 text-purple-400 border-purple-500/30",
-  improvement: "bg-green-500/20 text-green-400 border-green-500/30",
-  "tech-debt": "bg-amber-500/20 text-amber-400 border-amber-500/30",
-  task: "bg-blue-500/20 text-blue-400 border-blue-500/30",
-  subtask: "bg-zinc-500/20 text-zinc-400 border-zinc-500/30",
-  "sub-task": "bg-zinc-500/20 text-zinc-400 border-zinc-500/30",
+export const issueTypeDot: Record<string, string> = {
+  bug: "bg-fix",
+  "prod-issue": "bg-fix",
 };
 
-export type ActionTone = "amber" | "red" | "green" | "cyan";
+export type ActionTone = "fix" | "review" | "merge" | "test";
 
 export const ACTION_TONES: Record<
   ActionTone,
-  { bar: string; iconWrap: string; iconText: string; btn: string; rowHover: string }
+  { bar: string; iconWrap: string; iconText: string; btn: string; card: string; rowHover: string }
 > = {
-  amber: {
-    bar: "bg-amber-500",
-    iconWrap: "bg-amber-500/10",
-    iconText: "text-amber-400",
-    btn: "bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border-amber-500/30",
-    rowHover: "hover:bg-amber-500/[0.04]",
+  fix: {
+    bar: "bg-fix",
+    iconWrap: "bg-fix/10",
+    iconText: "text-fix",
+    btn: "bg-fix/15 border-fix/35 text-fix hover:bg-fix/25",
+    card: "bg-fix/[0.07] border-fix/30",
+    rowHover: "hover:bg-fix/[0.04]",
   },
-  red: {
-    bar: "bg-red-500",
-    iconWrap: "bg-red-500/10",
-    iconText: "text-red-400",
-    btn: "bg-red-500/15 hover:bg-red-500/25 text-red-300 border-red-500/30",
-    rowHover: "hover:bg-red-500/[0.04]",
+  review: {
+    bar: "bg-review",
+    iconWrap: "bg-review/10",
+    iconText: "text-review",
+    btn: "bg-review/15 border-review/35 text-review hover:bg-review/25",
+    card: "bg-review/[0.07] border-review/30",
+    rowHover: "hover:bg-review/[0.04]",
   },
-  green: {
-    bar: "bg-green-500",
-    iconWrap: "bg-green-500/10",
-    iconText: "text-green-400",
-    btn: "bg-green-500/15 hover:bg-green-500/25 text-green-300 border-green-500/30",
-    rowHover: "hover:bg-green-500/[0.04]",
+  merge: {
+    bar: "bg-merge",
+    iconWrap: "bg-merge/10",
+    iconText: "text-merge",
+    btn: "bg-merge/15 border-merge/35 text-merge hover:bg-merge/25",
+    card: "bg-merge/[0.07] border-merge/30",
+    rowHover: "hover:bg-merge/[0.04]",
   },
-  cyan: {
-    bar: "bg-cyan-500",
-    iconWrap: "bg-cyan-500/10",
-    iconText: "text-cyan-400",
-    btn: "bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border-cyan-500/30",
-    rowHover: "hover:bg-cyan-500/[0.04]",
+  test: {
+    bar: "bg-test",
+    iconWrap: "bg-test/10",
+    iconText: "text-test",
+    btn: "bg-test/15 border-test/35 text-test hover:bg-test/25",
+    card: "bg-test/[0.07] border-test/30",
+    rowHover: "hover:bg-test/[0.04]",
   },
 };

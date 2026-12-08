@@ -1,8 +1,7 @@
 import { Clock } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { AGE_STALE_HOURS, AGE_WARM_HOURS } from "@/lib/constants";
-import { issueTypeStyle } from "@/lib/styles";
+import { issueTypeDot } from "@/lib/styles";
 import { useNow } from "@/lib/use-now";
 import { staleness, timeAgo } from "./formatters";
 
@@ -12,7 +11,7 @@ export function AgePill({ since }: { since: string }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 text-[11px] font-medium px-1.5 py-0.5 rounded border",
+        "inline-flex items-center gap-1 text-[11px] font-mono tabular-nums",
         s.pill,
       )}
       title={s.title}
@@ -29,14 +28,14 @@ export function WaitingBadge({ since }: { since: string }) {
   const label = timeAgo(since, now);
   const [style, title] =
     hours > AGE_STALE_HOURS
-      ? ["bg-red-100 text-red-700 border-red-200", "Waiting over 3 days"]
+      ? ["text-fix", "Waiting over 3 days"]
       : hours > AGE_WARM_HOURS
-        ? ["bg-yellow-100 text-yellow-700 border-yellow-200", "Waiting over a day"]
-        : ["bg-zinc-100 text-zinc-500 border-zinc-200", "Waiting less than a day"];
+        ? ["text-review", "Waiting over a day"]
+        : ["text-muted-foreground", "Waiting less than a day"];
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 text-[11px] font-medium px-1.5 py-0.5 rounded border",
+        "inline-flex items-center gap-1 text-[11px] font-mono tabular-nums",
         style,
       )}
       title={title}
@@ -50,10 +49,12 @@ export function WaitingBadge({ since }: { since: string }) {
 export function IssueTypeBadge({ type }: { type: string | null }) {
   if (!type) return null;
   return (
-    <Badge
-      className={cn("text-[11px] px-1.5 py-0", issueTypeStyle[type.toLowerCase()] ?? issueTypeStyle.task)}
-    >
+    <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
+      <span
+        aria-hidden
+        className={cn("h-1.5 w-1.5 rounded-full", issueTypeDot[type.toLowerCase()] ?? "bg-muted-foreground/50")}
+      />
       {type}
-    </Badge>
+    </span>
   );
 }
