@@ -26,7 +26,7 @@ Aggregates **GitHub** and **Linear** into a single, fast dashboard so you can se
 
 <img src="docs/dashboard-dark.png" alt="Mission Control dashboard — dark theme" width="100%" />
 
-<sub><em>What you're working on, open PRs and pending reviews — at a glance.</em></sub>
+<sub><em>Do now, your PRs, reviews and tickets ready to test — at a glance.</em></sub>
 
 </div>
 
@@ -65,14 +65,22 @@ Aggregates **GitHub** and **Linear** into a single, fast dashboard so you can se
 
 <table>
   <tr>
+    <td width="50%"><img src="docs/focus-mode.png" alt="Focus mode" /></td>
     <td width="50%"><img src="docs/suggestions.png" alt="Suggest next ticket panel" /></td>
-    <td width="50%"><img src="docs/dashboard-light.png" alt="Dashboard — light theme" /></td>
   </tr>
   <tr>
+    <td align="center"><sub><b>Focus mode</b> — one Do now item at a time</sub></td>
     <td align="center"><sub><b>“Suggest next ticket”</b> — ranked pickup candidates</sub></td>
-    <td align="center"><sub><b>Light theme</b> — same data, brighter room</sub></td>
   </tr>
 </table>
+
+<div align="center">
+
+<img src="docs/dashboard-light.png" alt="Mission Control dashboard — light theme" width="100%" />
+
+<sub><em>Light theme — same data, brighter room.</em></sub>
+
+</div>
 
 ## Architecture
 
