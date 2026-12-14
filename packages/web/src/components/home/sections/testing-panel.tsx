@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ExternalLink } from "lucide-react";
+import { ChevronRight, ExternalLink } from "lucide-react";
 import type { LinearIssue } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { useContextStore } from "@/stores/context-store";
@@ -12,6 +12,8 @@ import { WORK_ICONS } from "../work-icons";
 
 const ALL = "__all__";
 const OTHER = "__other__";
+const NO_TEAM = "No team";
+const COLLAPSED_BY_DEFAULT = new Set(["Ed"]);
 
 export function TestingPanel() {
   const issues = useContextStore(({unassignedTestingIssues}) => unassignedTestingIssues);
@@ -19,6 +21,7 @@ export function TestingPanel() {
   const error = useContextStore(({errors}) => errors.unassignedTestingIssues);
 
   const [filter, setFilter] = useState(ALL);
+  const [toggled, setToggled] = useState<Set<string>>(() => new Set());
 
   const releases = useMemo(() => {
     const counts = new Map<string, number>();
@@ -32,8 +35,31 @@ export function TestingPanel() {
   }, [issues]);
 
   const activeFilter = releases.some(([r]) => r === filter) ? filter : ALL;
-  const visible =
-    activeFilter === ALL ? issues : issues.filter((i) => (i.release ?? OTHER) === activeFilter);
+
+  const sections = useMemo(() => {
+    const visible =
+      activeFilter === ALL ? issues : issues.filter((i) => (i.release ?? OTHER) === activeFilter);
+    const byTeam = new Map<string, LinearIssue[]>();
+    for (const issue of visible) {
+      const team = issue.team ?? NO_TEAM;
+      byTeam.set(team, [...(byTeam.get(team) ?? []), issue]);
+    }
+    return [...byTeam.entries()].sort(
+      ([a, aIssues], [b, bIssues]) =>
+        Number(COLLAPSED_BY_DEFAULT.has(a)) - Number(COLLAPSED_BY_DEFAULT.has(b)) ||
+        Number(a === NO_TEAM) - Number(b === NO_TEAM) ||
+        bIssues.length - aIssues.length ||
+        a.localeCompare(b),
+    );
+  }, [issues, activeFilter]);
+
+  const isOpen = (team: string) => COLLAPSED_BY_DEFAULT.has(team) === toggled.has(team);
+  const toggle = (team: string) =>
+    setToggled((prev) => {
+      const next = new Set(prev);
+      if (!next.delete(team)) next.add(team);
+      return next;
+    });
 
   const total = issues.length;
 
@@ -53,24 +79,64 @@ export function TestingPanel() {
           ))}
         </div>
       )}
-      <div className="overflow-y-auto flex-1 divide-y divide-border">
+      <div className="overflow-y-auto flex-1">
         {loading && total === 0 ? (
-          <>
+          <div className="divide-y divide-border">
             {[0, 1, 2].map((i) => (
               <IssueRowSkeleton key={i} />
             ))}
-          </>
+          </div>
         ) : error ? (
           <ErrorNote message={error} />
         ) : total === 0 ? (
           <p className="text-sm text-muted-foreground p-5">No unassigned tickets in testing</p>
         ) : (
-          visible.map((issue) => (
-            <TestingRow key={issue.key} issue={issue} />
+          sections.map(([team, teamIssues]) => (
+            <TeamSection
+              key={team}
+              team={team}
+              issues={teamIssues}
+              open={isOpen(team)}
+              onToggle={() => toggle(team)}
+            />
           ))
         )}
       </div>
     </Panel>
+  );
+}
+
+function TeamSection({
+  team,
+  issues,
+  open,
+  onToggle,
+}: {
+  team: string;
+  issues: LinearIssue[];
+  open: boolean;
+  onToggle: () => void;
+}) {
+  return (
+    <div className="border-b border-border last:border-b-0">
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        className="sticky top-0 z-10 flex w-full items-center gap-2 px-5 h-8 bg-muted/60 backdrop-blur text-[11px] font-semibold uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors"
+      >
+        <ChevronRight className={cn("h-3 w-3 transition-transform", open && "rotate-90")} />
+        {team}
+        <span className="ml-auto tabular-nums font-mono">{issues.length}</span>
+      </button>
+      {open && (
+        <div className="divide-y divide-border border-t border-border">
+          {issues.map((issue) => (
+            <TestingRow key={issue.key} issue={issue} />
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -115,6 +181,9 @@ function TestingRow({ issue }: { issue: LinearIssue }) {
           <span className="text-[11px] font-mono text-muted-foreground">{issue.key}</span>
           <IssueTypeBadge type={issue.issue_type} />
           {issue.status_changed_at && <AgePill since={issue.status_changed_at} />}
+          {issue.release && (
+            <span className="text-[11px] text-test border border-test/40 rounded px-1.5">{issue.release}</span>
+          )}
           {issue.story_points != null && (
             <span className="text-[11px] text-muted-foreground">SP:{issue.story_points}</span>
           )}

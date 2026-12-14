@@ -19,4 +19,5 @@ export interface LinearIssue {
   pr_url?: string;
   status_changed_at?: string;
   release?: string | null;
+  team?: string | null;
 }

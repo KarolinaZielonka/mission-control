@@ -99,6 +99,7 @@ export async function getUnassignedTestingIssues(): Promise<LinearIssue[]> {
       ) {
         nodes {
           ${ISSUE_FIELDS}
+          team { name }
           releases { nodes { name stage { type } } }
         }
       }

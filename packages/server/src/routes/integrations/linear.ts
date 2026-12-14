@@ -120,7 +120,7 @@ async function toTestingCandidate(
   viewerId: string,
   githubLogin: string | null,
 ): Promise<LinearIssue | null> {
-  const base = { ...mapLinearIssue(issue), release: releaseOf(issue) };
+  const base = { ...mapLinearIssue(issue), release: releaseOf(issue), team: issue.team?.name ?? null };
   try {
     const history = await linear.getIssueHistory(issue.id);
     if (wasInvolvedInLinear(history, viewerId)) return null;
