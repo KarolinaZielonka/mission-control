@@ -9,6 +9,7 @@ import { useNow } from "@/lib/use-now";
 import { timeAgo } from "../formatters";
 import { useDoNowItems, type QueueItem } from "../do-now-items";
 import { WORK_ICONS } from "../work-icons";
+import { onNewTabClick } from "@/lib/open-in-new-tab";
 
 const MAX_ALERTS = 5;
 const STRIP_SIZE = 4;
@@ -142,7 +143,10 @@ function QueueCard({
       href={item.url}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={onOpen}
+      onClick={(e) => {
+        onOpen();
+        onNewTabClick(e);
+      }}
       className={cn(
         "group relative flex items-center gap-3 pl-4 pr-3 py-2.5 rounded-md border transition-colors",
         t.card,
@@ -191,7 +195,10 @@ function UpdateChip({ alert, ago, onDismiss }: { alert: PrAlert; ago: string; on
         href={alert.url}
         target="_blank"
         rel="noopener noreferrer"
-        onClick={onDismiss}
+        onClick={(e) => {
+          onDismiss();
+          onNewTabClick(e);
+        }}
         title={`${alert.repo} · ${alert.title} · ${ago}`}
         className="inline-flex items-center gap-1 min-w-0 max-w-[280px]"
       >

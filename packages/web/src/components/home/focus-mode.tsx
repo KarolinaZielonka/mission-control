@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight, Check, CheckCircle2, SkipForward, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ACTION_TONES } from "@/lib/styles";
+import { openInNewTab } from "@/lib/open-in-new-tab";
 import { useDoneStore } from "@/stores/done-store";
 import { useDoNowItems } from "./do-now-items";
 
@@ -16,7 +17,7 @@ export function FocusMode({ onExit }: { onExit: () => void }) {
   const position = current ? items.indexOf(current) + 1 : 0;
 
   const skip = () => current && setSkipped((prev) => [...prev, current.id]);
-  const open = () => current && window.open(current.url, "_blank", "noopener,noreferrer");
+  const open = () => current && openInNewTab(current.url);
   const done = () => current && markDone(current.id);
 
   useEffect(() => {

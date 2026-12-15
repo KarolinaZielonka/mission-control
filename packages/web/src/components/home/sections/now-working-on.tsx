@@ -1,6 +1,7 @@
 import { TrendingUp } from "lucide-react";
 import { useContextStore } from "@/stores/context-store";
 import { Bone } from "../skeletons";
+import { onNewTabClick } from "@/lib/open-in-new-tab";
 
 const isReviewStatus = (s: string) => /review/i.test(s);
 
@@ -35,6 +36,7 @@ export function NowWorkingOn() {
               href={issue.url}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={onNewTabClick}
               className="group inline-flex items-center gap-2 px-2.5 py-1 rounded-md border border-brand/30 bg-brand/5 hover:bg-brand/10 hover:border-brand/50 transition-colors shrink-0 max-w-[360px]"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-brand shrink-0 animate-pulse" />

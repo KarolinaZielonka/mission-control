@@ -3,6 +3,7 @@ import { Compass, ExternalLink, XCircle } from "lucide-react";
 import { useContextStore } from "@/stores/context-store";
 import { rankPriority } from "../formatters";
 import { IssueTypeBadge } from "../badges";
+import { onNewTabClick } from "@/lib/open-in-new-tab";
 
 const MAX_SUGGESTIONS = 3;
 
@@ -67,6 +68,7 @@ export function SuggestionsPanel({ onClose }: Props) {
               href={issue.url}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={onNewTabClick}
               className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium text-brand border border-border hover:bg-brand/10 hover:border-brand/40 transition-colors"
               title="Open in Linear"
             >

@@ -13,6 +13,7 @@ import { ErrorNote } from "../error-note";
 import { PANEL_IDS } from "../work-buckets";
 import { Panel } from "../panel";
 import { WORK_ICONS } from "../work-icons";
+import { onNewTabClick } from "@/lib/open-in-new-tab";
 
 const isReviewStatus = (s: string) => /review/i.test(s);
 
@@ -122,6 +123,7 @@ function MineInCodeReview({
                       href={prUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={onNewTabClick}
                       className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium text-review border border-border hover:bg-review/10 hover:border-review/40 transition-colors"
                       title="Open Pull Request"
                     >
@@ -133,6 +135,7 @@ function MineInCodeReview({
                     href={issue.url}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={onNewTabClick}
                     className="p-1 text-muted-foreground hover:text-foreground opacity-0 group-hover:opacity-100 transition-opacity"
                   >
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -205,6 +208,7 @@ function AwaitingMyReview({
                 href={pr.url}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={onNewTabClick}
                 className="p-1 text-muted-foreground hover:text-foreground opacity-0 group-hover:opacity-100 transition-opacity shrink-0"
               >
                 <ExternalLink className="h-3.5 w-3.5" />

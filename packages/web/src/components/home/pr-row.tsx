@@ -5,6 +5,7 @@ import { AgePill } from "./badges";
 import { staleness } from "./formatters";
 import { getPRIcon } from "./pr-display";
 import { PrPipeline } from "./pr-pipeline";
+import { onNewTabClick } from "@/lib/open-in-new-tab";
 
 export function PRGroup({
   icon,
@@ -45,6 +46,7 @@ export function PRRow({ pr }: { pr: PullRequest }) {
       href={pr.url}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={onNewTabClick}
       className="flex items-center gap-3 px-5 py-3 hover:bg-accent/20 transition-colors group"
     >
       {getPRIcon(pr.state)}

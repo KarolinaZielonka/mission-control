@@ -9,6 +9,7 @@ import { ErrorNote } from "../error-note";
 import { PANEL_IDS } from "../work-buckets";
 import { Panel } from "../panel";
 import { WORK_ICONS } from "../work-icons";
+import { onNewTabClick } from "@/lib/open-in-new-tab";
 
 const ALL = "__all__";
 const OTHER = "__other__";
@@ -174,6 +175,7 @@ function TestingRow({ issue }: { issue: LinearIssue }) {
       href={issue.url}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={onNewTabClick}
       className="flex items-center gap-3 px-5 py-3 hover:bg-accent/20 transition-colors group"
     >
       <div className="flex-1 min-w-0">
